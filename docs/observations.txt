@@ -1,0 +1,45 @@
+Recommended Path Forward
+You're in Phase 2 – Planning. Phase 1 (analysis) is optional and can be skipped. The PRD exists but hasn't been validated.
+
+Step 1 — Validate the PRD (Optional but strongly recommended)
+/bmad-bmm-validate-prd
+Agent: 📋 John (Product Manager)
+
+Your PRD is a solid starting point, but it lacks implementation-critical detail: turn order mechanics, Inquisitor API integration, tie-breaking rules, output schema specifics. Validation will surface these gaps before architecture work begins.
+
+Recommend running this with a second high-quality LLM for an independent view.
+
+Step 2 — Create Architecture (Required)
+/bmad-bmm-create-architecture
+Agent: 🏗️ Winston (Architect)
+
+This is the most critical step for this project. Key decisions to resolve:
+
+Multi-agent orchestration: How do agents communicate? (e.g., Claude API with tool use, LangGraph, custom loop)
+Inquisitor's web tool: MCP brave-search/tavily? Playwright? This needs a concrete answer.
+Scoring engine: Stateful object or log file? Who owns score state?
+Output rendering: Streamed to files during debate, or compiled at end?
+Step 3 — Create Epics & Stories (Required)
+/bmad-bmm-create-epics-and-stories
+Agent: 📋 John (Product Manager)
+
+Break the simulation into buildable stories: agent scaffolding, Inquisitor web integration, scoring engine, transcript writer, final report compiler.
+
+Step 4 — Check Implementation Readiness (Required)
+/bmad-bmm-check-implementation-readiness
+Agent: 🏗️ Winston (Architect)
+
+Validates that PRD + Architecture + Epics are aligned before any code gets written.
+
+Optional anytime tools worth considering
+Technical Research (/bmad-bmm-technical-research) — Research multi-agent orchestration patterns (Claude SDK, LangGraph, AutoGen) before architecture. Highly relevant here.
+Domain Research (/bmad-bmm-domain-research) — Research rural economic impact data sources to pre-seed the debaters' knowledge base.
+Adversarial Review (/bmad-bmm-adversarial-review-general) — Run against the PRD before or after validation to stress-test the scoring rules for loopholes.
+Suggested immediate next action
+Given the uniqueness of this project, I'd start with Technical Research to nail down the multi-agent framework choice, then move to Architecture. The PRD is good enough to build on — don't over-polish it.
+
+Each workflow should be run in a fresh context window.
+
+====
+
+
